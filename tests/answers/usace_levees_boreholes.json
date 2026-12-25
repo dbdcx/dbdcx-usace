@@ -1,0 +1,63 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 38706,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-90.026696, 29.970035]
+   },
+   "properties": {
+    "OBJECTID": 38706,
+    "SEGMENT_ID": 4404000505,
+    "SEGMENT_NAME": "Orleans LD - New Orleans East Bank (Orleans Metro Subbasin)",
+    "SYSTEM_ID": 4405000556,
+    "SYSTEM_NAME": "New Orleans East Bank",
+    "BOREHOLE_ID": 4417900584,
+    "LEVEE_STATION_CODE": "15+46.55",
+    "START_DATE": null,
+    "COMPLETION_DATE": -115603200000,
+    "REFERENCE_PT_ELEVATION": null,
+    "REFERENCE_PT_DESCRIPTION": null,
+    "GROUND_SURF_ELEVATION": 4.0999999,
+    "TOTAL_DEPTH": 79,
+    "FEATURE_DESC": "65-531__(52-W)",
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": "Digitized off of quad sheets",
+    "TYPE": "CH: FAT CLAY, inorganic clay of high plasticity",
+    "BORING_METHOD": "Shelby Tube",
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 38707,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-90.177676, 29.944445]
+   },
+   "properties": {
+    "OBJECTID": 38707,
+    "SEGMENT_ID": 4404000504,
+    "SEGMENT_NAME": "East Jefferson LD - New Orleans East Bank",
+    "SYSTEM_ID": 4405000556,
+    "SYSTEM_NAME": "New Orleans East Bank",
+    "BOREHOLE_ID": 4417904734,
+    "LEVEE_STATION_CODE": "446+24.18",
+    "START_DATE": 1289865600000,
+    "COMPLETION_DATE": 1291075200000,
+    "REFERENCE_PT_ELEVATION": null,
+    "REFERENCE_PT_DESCRIPTION": null,
+    "GROUND_SURF_ELEVATION": 24.70000076,
+    "TOTAL_DEPTH": 30,
+    "FEATURE_DESC": "11-009B__(E106.4-PCL12)",
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": "Surveyed using mapping grade GPS",
+    "TYPE": "CL: LEAN CLAY, Sandy Clay, Silty Clay, of low to medium plasticity",
+    "BORING_METHOD": "Probe Rod",
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District"
+   }
+  }
+ ]
+}

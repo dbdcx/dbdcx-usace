@@ -1,0 +1,53 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 2251,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-89.972392, 29.914741]
+   },
+   "properties": {
+    "OBJECTID": 2251,
+    "SEGMENT_ID": 4404000514,
+    "SEGMENT_NAME": "Algiers LD - New Orleans West Bank (East Side Algiers Canal)",
+    "SYSTEM_ID": 4405000557,
+    "SYSTEM_NAME": "New Orleans West Bank",
+    "PIEZOM_NAME": "P004",
+    "PIEZOM_ID": 4423000036,
+    "LEVEE_STATION_CODE": "386+87.55",
+    "TOP_ELEVATION_FEET": 22.684,
+    "TUBE_TIP_ELEVATION_FEET": 45.300000000000004,
+    "SURVEY_DATE": 1256169600000,
+    "DATA_SOURCE": "Surveyed using RTK GPS",
+    "LOCATION_OFFSET": null,
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2263,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-89.911788, 29.862376]
+   },
+   "properties": {
+    "OBJECTID": 2263,
+    "SEGMENT_ID": 4404000509,
+    "SEGMENT_NAME": "Plaquemines LD - Caernarvon to Phoenix Polder (Below Caernarvon Floodwall)",
+    "SYSTEM_ID": 4405000506,
+    "SYSTEM_NAME": "Caernarvon to Phoenix Polder",
+    "PIEZOM_NAME": "B002",
+    "PIEZOM_ID": 4423000031,
+    "LEVEE_STATION_CODE": "9+96.01",
+    "TOP_ELEVATION_FEET": 21.186,
+    "TUBE_TIP_ELEVATION_FEET": 45.5,
+    "SURVEY_DATE": 1238198400000,
+    "DATA_SOURCE": "Surveyed using RTK GPS",
+    "LOCATION_OFFSET": null,
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District"
+   }
+  }
+ ]
+}

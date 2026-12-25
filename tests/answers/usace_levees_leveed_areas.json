@@ -1,0 +1,105 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 648,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [-90.019805, 29.880805],
+      [-90.019823, 29.880806],
+      [-90.019839, 29.880796],
+      [-90.019851, 29.880789],
+      [-90.019862, 29.880779],
+      [-90.019886, 29.880797],
+      [-90.019805, 29.880805]
+     ]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 648,
+    "SYSTEM_ID": 300005009615,
+    "SYSTEM_NAME": "Donner Canal West Bank Sub System",
+    "LEVEED_ID": 300006009615,
+    "STATES": "Louisiana",
+    "COUNTIES": "Jefferson, Orleans, Plaquemines",
+    "COMMUNITY_NAMES": "Gretna city, Jefferson Parish, New Orleans city, Plaquemines Parish",
+    "DIVISIONS": "Mississippi Valley Division",
+    "DISTRICTS": "New Orleans",
+    "FEMA_REGION_NAMES": "6",
+    "CONGRESSIONAL_DISTRICTS": "01, 02",
+    "AIANNH_NAMES": null,
+    "SPONSORS": "Unknown Levee Owner",
+    "SPONSOR_ROLE": "Owner / sponsor",
+    "SPONSOR_TYPE": null,
+    "LEVEED_AREA_METHOD": "Hydraulic Modeling",
+    "COMPUTED_TERRAIN_SOURCE": "LIDAR/DEM (1 meter or better)",
+    "TERRAIN_SOURCE_YEAR": 2017,
+    "EGRESS_NUMBER": null,
+    "WARNING_SYSTEM": null,
+    "OVERTOPPING_ACE": "Unknown",
+    "REHAB_PROGRAM_STATUS": "Not Enrolled",
+    "RESPONSIBLE_ORGANIZATION": "Louisiana",
+    "LEVEED_AREA_SQ_MI": 5.18459398,
+    "FEMA_ACCREDITATION_RATING": "Non-Accredited Levee System",
+    "FLOOD_SOURCES": "Donner Canal",
+    "SEG_COUNT": 1,
+    "MRT_PROJECT": "No",
+    "Shape__Area": 0.0012542574806957418,
+    "Shape__Length": 0.17411663046226425
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2013,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [-89.992981, 29.981227],
+      [-89.992967, 29.981346],
+      [-89.992873, 29.981463],
+      [-89.992787, 29.981625],
+      [-89.992716, 29.981792],
+      [-89.99271, 29.981803],
+      [-89.992981, 29.981227]
+     ]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 2013,
+    "SYSTEM_ID": 1605995090,
+    "SYSTEM_NAME": "Old Jackson Levee",
+    "LEVEED_ID": 1606000519,
+    "STATES": "Louisiana",
+    "COUNTIES": "St. Bernard",
+    "COMMUNITY_NAMES": "St. Bernard Parish",
+    "DIVISIONS": "Mississippi Valley Division",
+    "DISTRICTS": "New Orleans",
+    "FEMA_REGION_NAMES": "6",
+    "CONGRESSIONAL_DISTRICTS": "02",
+    "AIANNH_NAMES": null,
+    "SPONSORS": "Lake Borgne Basin Levee District",
+    "SPONSOR_ROLE": "Owner / sponsor",
+    "SPONSOR_TYPE": "Municipal Government",
+    "LEVEED_AREA_METHOD": "Flood Fill Method",
+    "COMPUTED_TERRAIN_SOURCE": "LIDAR/DEM (1 meter or better)",
+    "TERRAIN_SOURCE_YEAR": 2021,
+    "EGRESS_NUMBER": null,
+    "WARNING_SYSTEM": null,
+    "OVERTOPPING_ACE": "Unknown",
+    "REHAB_PROGRAM_STATUS": "Not Enrolled",
+    "RESPONSIBLE_ORGANIZATION": "Louisiana",
+    "LEVEED_AREA_SQ_MI": 0.38664360000000003,
+    "FEMA_ACCREDITATION_RATING": "Provisionally Accredited Levee (PAL) System",
+    "FLOOD_SOURCES": "Gulf of America",
+    "SEG_COUNT": 1,
+    "MRT_PROJECT": "No",
+    "Shape__Area": 9.360854414808273e-05,
+    "Shape__Length": 0.04599358440509649
+   }
+  }
+ ]
+}

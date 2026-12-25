@@ -1,0 +1,37 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 99,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [-95.96074, 30.16342],
+      [-95.817052, 30.081784],
+      [-95.669024, 30.101448],
+      [-95.541982, 30.170533],
+      [-95.499903, 30.142595],
+      [-95.488308, 30.107934],
+      [-95.96074, 30.16342]
+     ]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 99,
+    "RANK": 1,
+    "PORT": 2031,
+    "TYPE": "Coastal",
+    "PORTNAME": "Houston Port Authority, TX",
+    "TOTAL": 309531236,
+    "DOMESTIC": 80511805,
+    "FOREIGN_": 229019431,
+    "IMPORTS": 61307109,
+    "EXPORTS": 167712322,
+    "Shape__Area": 6141506568.328125,
+    "Shape__Length": 462578.30329889274
+   }
+  }
+ ]
+}

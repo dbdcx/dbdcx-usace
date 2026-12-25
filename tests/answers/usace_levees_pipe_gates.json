@@ -1,0 +1,49 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 8252,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-90.040354, 29.961084]
+   },
+   "properties": {
+    "OBJECTID": 8252,
+    "SEGMENT_ID": 4404000505,
+    "SEGMENT_NAME": "Orleans LD - New Orleans East Bank (Orleans Metro Subbasin)",
+    "SYSTEM_ID": 4405000556,
+    "SYSTEM_NAME": "New Orleans East Bank",
+    "GATE_ID": 4441900001,
+    "PIPE_ID": 4416900062,
+    "LEVEE_STATION_CODE": null,
+    "GATE_TYPE": "Sluice Gate",
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": null,
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 8256,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-90.076615, 29.921061]
+   },
+   "properties": {
+    "OBJECTID": 8256,
+    "SEGMENT_ID": 4404000505,
+    "SEGMENT_NAME": "Orleans LD - New Orleans East Bank (Orleans Metro Subbasin)",
+    "SYSTEM_ID": 4405000556,
+    "SYSTEM_NAME": "New Orleans East Bank",
+    "GATE_ID": 4441900011,
+    "PIPE_ID": 4416900101,
+    "LEVEE_STATION_CODE": null,
+    "GATE_TYPE": "Sluice Gate",
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": null,
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District"
+   }
+  }
+ ]
+}

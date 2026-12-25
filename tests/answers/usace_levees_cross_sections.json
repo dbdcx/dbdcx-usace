@@ -1,0 +1,37 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 34570,
+   "geometry": null,
+   "properties": {
+    "OBJECTID": 34570,
+    "SEGMENT_ID": 1604992507,
+    "SEGMENT_NAME": "MISSISSIPPI RIVER (Plaquemines-1 Left side)",
+    "SYSTEM_ID": 1605992324,
+    "SYSTEM_NAME": "MISSISSIPPI RIVER (Plaquemines-1 Left side)",
+    "CROSS_SEC_ID": 300018002244,
+    "DATA_SOURCE": "LIDAR",
+    "RESPONSIBLE_ORGANIZATION": "Louisiana",
+    "Shape__Length": 0.0006285614102113612
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 58738,
+   "geometry": null,
+   "properties": {
+    "OBJECTID": 58738,
+    "SEGMENT_ID": 4404000507,
+    "SEGMENT_NAME": "Orleans LD - New Orleans East Bank (St Bernard Subbasin)",
+    "SYSTEM_ID": 4405000556,
+    "SYSTEM_NAME": "New Orleans East Bank",
+    "CROSS_SEC_ID": 4418904538,
+    "DATA_SOURCE": "LIDAR",
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District",
+    "Shape__Length": 0.0014636388647283195
+   }
+  }
+ ]
+}

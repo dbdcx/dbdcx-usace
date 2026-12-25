@@ -1,0 +1,97 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 435,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-90.15494, 30.019833],
+     [-90.154759, 30.019914],
+     [-90.154692, 30.020155],
+     [-90.15458, 30.020592],
+     [-90.154496, 30.020921],
+     [-90.154347, 30.021501],
+     [-90.153696, 30.019578]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 435,
+    "SYSTEM_ID": 1605995102,
+    "SYSTEM_NAME": "Lake Pontchartrain Segment",
+    "ROUTE_ID": 300040000053,
+    "SYSTEM_TYPE": "Levee System",
+    "STATES": "Louisiana",
+    "COUNTIES": "Jefferson",
+    "COMMUNITY_NAMES": "Jefferson Parish",
+    "DIVISIONS": "Mississippi Valley Division",
+    "DISTRICTS": "New Orleans",
+    "FEMA_REGION_NAMES": "6",
+    "CONGRESSIONAL_DISTRICTS": "01",
+    "AIANNH_NAMES": null,
+    "SPONSORS": "East Jefferson Levee District",
+    "SPONSOR_ROLE": "Owner / sponsor",
+    "SPONSOR_TYPE": "Public Utility",
+    "SYSTEM_AUTHORIZATION": "Locally Constructed, Locally Operated and Maintained",
+    "SYSTEM_IS_USACE": null,
+    "OVERTOPPING_ACE": null,
+    "REHAB_PROGRAM_STATUS": "Not Enrolled",
+    "RESPONSIBLE_ORGANIZATION": "Louisiana",
+    "FEMA_ACCREDITATION_RATING": "Accredited Levee System",
+    "FLOOD_SOURCES": null,
+    "MIN_HEIGHT": null,
+    "MAX_HEIGHT": null,
+    "AVERAGE_HEIGHT": 0,
+    "SEG_COUNT": 1,
+    "Shape__Length": 0.004710338512978755
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 712,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-89.912555, 29.861873],
+     [-89.908301, 29.850157],
+     [-89.926433, 29.847675],
+     [-89.952299, 29.861632],
+     [-89.963704, 29.819314],
+     [-89.990028, 29.769841],
+     [-89.978383, 29.712213]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 712,
+    "SYSTEM_ID": 1605992324,
+    "SYSTEM_NAME": "MISSISSIPPI RIVER (Plaquemines-1 Left side)",
+    "ROUTE_ID": 1639000219,
+    "SYSTEM_TYPE": "Levee System",
+    "STATES": "Louisiana",
+    "COUNTIES": "Plaquemines",
+    "COMMUNITY_NAMES": "Plaquemines Parish",
+    "DIVISIONS": "Mississippi Valley Division",
+    "DISTRICTS": "New Orleans",
+    "FEMA_REGION_NAMES": "6",
+    "CONGRESSIONAL_DISTRICTS": "01",
+    "AIANNH_NAMES": null,
+    "SPONSORS": "Plaquemines Levee District",
+    "SPONSOR_ROLE": "Owner / sponsor",
+    "SPONSOR_TYPE": "Municipal Government",
+    "SYSTEM_AUTHORIZATION": "Locally Constructed, Locally Operated and Maintained",
+    "SYSTEM_IS_USACE": null,
+    "OVERTOPPING_ACE": ".0002",
+    "REHAB_PROGRAM_STATUS": "Not Enrolled",
+    "RESPONSIBLE_ORGANIZATION": "Louisiana",
+    "FEMA_ACCREDITATION_RATING": "Non-Accredited Levee System",
+    "FLOOD_SOURCES": "Gulf of America",
+    "MIN_HEIGHT": null,
+    "MAX_HEIGHT": null,
+    "AVERAGE_HEIGHT": 0,
+    "SEG_COUNT": 1,
+    "Shape__Length": 0.274918306981779
+   }
+  }
+ ]
+}

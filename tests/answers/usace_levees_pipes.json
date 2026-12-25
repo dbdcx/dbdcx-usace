@@ -1,0 +1,67 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 7695,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-90.109464, 29.915137],
+     [-90.109466, 29.91516]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 7695,
+    "SEGMENT_ID": 4404000505,
+    "SEGMENT_NAME": "Orleans LD - New Orleans East Bank (Orleans Metro Subbasin)",
+    "SYSTEM_ID": 4405000556,
+    "SYSTEM_NAME": "New Orleans East Bank",
+    "PIPE_ID": "4416000060",
+    "LEVEE_STATION_CODE": "326+83.80",
+    "MATERIAL": "Concrete",
+    "DIAMETER_INCHES": null,
+    "GRAV_V_PRESS": null,
+    "FUNCTION_": null,
+    "CONSTRUCTION_YEAR": null,
+    "INLET_INVERT_ELEVATION_FEET": null,
+    "OUTLET_INVERT_ELEVATION_FEET": null,
+    "SURVEY_DATE": 1236297600000,
+    "DATA_SOURCE": "Surveyed using RTK GPS",
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District",
+    "Shape__Length": 2.2909495841386725e-05
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7743,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-90.109453, 29.915139],
+     [-90.109455, 29.91516]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 7743,
+    "SEGMENT_ID": 4404000505,
+    "SEGMENT_NAME": "Orleans LD - New Orleans East Bank (Orleans Metro Subbasin)",
+    "SYSTEM_ID": 4405000556,
+    "SYSTEM_NAME": "New Orleans East Bank",
+    "PIPE_ID": "4416000061",
+    "LEVEE_STATION_CODE": "254+82.46",
+    "MATERIAL": "Concrete",
+    "DIAMETER_INCHES": null,
+    "GRAV_V_PRESS": null,
+    "FUNCTION_": null,
+    "CONSTRUCTION_YEAR": null,
+    "INLET_INVERT_ELEVATION_FEET": null,
+    "OUTLET_INVERT_ELEVATION_FEET": null,
+    "SURVEY_DATE": 1236297600000,
+    "DATA_SOURCE": "Surveyed using RTK GPS",
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District",
+    "Shape__Length": 2.127953475454641e-05
+   }
+  }
+ ]
+}

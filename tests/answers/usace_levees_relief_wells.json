@@ -1,0 +1,53 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 8617,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-90.034262, 30.020648]
+   },
+   "properties": {
+    "OBJECTID": 8617,
+    "SEGMENT_ID": 4404000505,
+    "SEGMENT_NAME": "Orleans LD - New Orleans East Bank (Orleans Metro Subbasin)",
+    "SYSTEM_ID": 4405000556,
+    "SYSTEM_NAME": "New Orleans East Bank",
+    "WELL_NAME": "27AW",
+    "RELIEF_WELL_ID": 4421000489,
+    "CONSTRUCTION_YEAR": 2006,
+    "WELL_DEPTH_FEET": -45,
+    "TOP_ELEVATION_FEET": -6.1000000000000005,
+    "WELL_DIAMETER_INCHES": null,
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": "Surveyed using RTK GPS",
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 8618,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-90.033829, 30.01919]
+   },
+   "properties": {
+    "OBJECTID": 8618,
+    "SEGMENT_ID": 4404000505,
+    "SEGMENT_NAME": "Orleans LD - New Orleans East Bank (Orleans Metro Subbasin)",
+    "SYSTEM_ID": 4405000556,
+    "SYSTEM_NAME": "New Orleans East Bank",
+    "WELL_NAME": "31N2",
+    "RELIEF_WELL_ID": 4421000562,
+    "CONSTRUCTION_YEAR": 2011,
+    "WELL_DEPTH_FEET": -45,
+    "TOP_ELEVATION_FEET": -5.5,
+    "WELL_DIAMETER_INCHES": null,
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": "Surveyed using RTK GPS",
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District"
+   }
+  }
+ ]
+}

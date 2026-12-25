@@ -1,0 +1,99 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 9175,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-90.279925, 29.988635],
+     [-90.279942, 29.988847],
+     [-90.279943, 29.989121],
+     [-90.279945, 29.989395],
+     [-90.279938, 29.989653],
+     [-90.279904, 29.989714],
+     [-90.27838, 29.990451]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 9175,
+    "SEGMENT_ID": 1604226005,
+    "SEGMENT_NAME": "West Return Segment",
+    "SYSTEM_ID": 1605995103,
+    "SYSTEM_NAME": "West Return Segment",
+    "FLOODWALL_ID": 1602226004,
+    "WALL_HEIGHT_FEET": null,
+    "WALL_DEPTH_FEET": null,
+    "WALL_WIDTH_FEET": null,
+    "WALLTYPE": null,
+    "PRIMARY_MATERIAL": null,
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": "LIDAR",
+    "GAGE_CODE": null,
+    "GAGE_OWNER": null,
+    "STATES": "Louisiana",
+    "COUNTIES": "Jefferson",
+    "COMMUNITY_NAMES": "Kenner city",
+    "DIVISIONS": "Mississippi Valley Division",
+    "DISTRICTS": "New Orleans",
+    "FEMA_REGION_NAMES": "6",
+    "CONGRESSIONAL_DISTRICTS": "01, 02",
+    "AIANNH_NAMES": null,
+    "SPONSORS": "East Jefferson Levee District",
+    "SPONSOR_ROLE": "Owner / sponsor",
+    "SPONSOR_TYPE": "Public Utility",
+    "FLOOD_SOURCES": null,
+    "RESPONSIBLE_ORGANIZATION": "Louisiana",
+    "Shape__Length": 0.002785643039540444
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 9759,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-90.278265, 29.990558],
+     [-90.278145, 29.99077],
+     [-90.277984, 29.990954],
+     [-90.277832, 29.991111],
+     [-90.277786, 29.991172],
+     [-90.277767, 29.991281],
+     [-90.280374, 29.993927]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 9759,
+    "SEGMENT_ID": 1604226005,
+    "SEGMENT_NAME": "West Return Segment",
+    "SYSTEM_ID": 1605995103,
+    "SYSTEM_NAME": "West Return Segment",
+    "FLOODWALL_ID": 1602226003,
+    "WALL_HEIGHT_FEET": null,
+    "WALL_DEPTH_FEET": null,
+    "WALL_WIDTH_FEET": null,
+    "WALLTYPE": null,
+    "PRIMARY_MATERIAL": null,
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": "LIDAR",
+    "GAGE_CODE": null,
+    "GAGE_OWNER": null,
+    "STATES": "Louisiana",
+    "COUNTIES": "Jefferson",
+    "COMMUNITY_NAMES": "Kenner city",
+    "DIVISIONS": "Mississippi Valley Division",
+    "DISTRICTS": "New Orleans",
+    "FEMA_REGION_NAMES": "6",
+    "CONGRESSIONAL_DISTRICTS": "01, 02",
+    "AIANNH_NAMES": null,
+    "SPONSORS": "East Jefferson Levee District",
+    "SPONSOR_ROLE": "Owner / sponsor",
+    "SPONSOR_TYPE": "Public Utility",
+    "FLOOD_SOURCES": null,
+    "RESPONSIBLE_ORGANIZATION": "Louisiana",
+    "Shape__Length": 0.005062854837451862
+   }
+  }
+ ]
+}

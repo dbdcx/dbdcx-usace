@@ -1,0 +1,61 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 105641,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-90.053427, 29.954986]
+   },
+   "properties": {
+    "OBJECTID": 105641,
+    "SEGMENT_ID": 4404000513,
+    "SEGMENT_NAME": "Algiers LD - New Orleans West Bank (West Side Algiers Canal)",
+    "SYSTEM_ID": 4405000557,
+    "SYSTEM_NAME": "New Orleans West Bank",
+    "CROSSING_ID": 4415904055,
+    "LEVEE_STATION_CODE": "979+67.35",
+    "DATE_BUILT": null,
+    "WIDTH": 15,
+    "CLEARANCE": null,
+    "PERMITTED_IND": null,
+    "PERMIT_DATE": null,
+    "PERMIT_NUM": null,
+    "CROSSING_TYPE": "Pipeline",
+    "CROSSING_PATH": "Through",
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": "Surveyed using RTK GPS",
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 105645,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-90.159686, 29.946885]
+   },
+   "properties": {
+    "OBJECTID": 105645,
+    "SEGMENT_ID": 4404000511,
+    "SEGMENT_NAME": "West Jefferson LD - New Orleans West Bank",
+    "SYSTEM_ID": 4405000557,
+    "SYSTEM_NAME": "New Orleans West Bank",
+    "CROSSING_ID": 4415903730,
+    "LEVEE_STATION_CODE": "11+06.40",
+    "DATE_BUILT": null,
+    "WIDTH": null,
+    "CLEARANCE": null,
+    "PERMITTED_IND": null,
+    "PERMIT_DATE": null,
+    "PERMIT_NUM": null,
+    "CROSSING_TYPE": "Pipeline",
+    "CROSSING_PATH": "Through",
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": "Surveyed using RTK GPS",
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District"
+   }
+  }
+ ]
+}

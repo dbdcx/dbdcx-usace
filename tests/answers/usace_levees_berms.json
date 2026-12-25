@@ -1,0 +1,71 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-92.363021, 42.496973],
+     [-92.363015, 42.496976],
+     [-92.363013, 42.496977],
+     [-92.36301, 42.496979],
+     [-92.363006, 42.496981],
+     [-92.363001, 42.496984],
+     [-92.362582, 42.497637]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 1,
+    "BERM_ID": "5144000003",
+    "FC_SEGMENT_ID": "5104500060",
+    "SLOPE": null,
+    "WIDTH": null,
+    "DEPTH": null,
+    "BERMMAT": null,
+    "COMMENTS": "Landside",
+    "STATUS_IND": 5,
+    "LAST_EDITED_DATE": null,
+    "CREATED_USER": null,
+    "CREATED_DATE": null,
+    "LAST_EDITED_USER": null,
+    "BERM_TYPE": null,
+    "Shape__Length": 0.0008058580964287219
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-91.192086, 39.61074],
+     [-91.192135, 39.610772],
+     [-91.192137, 39.610773],
+     [-91.192138, 39.610774],
+     [-91.19214, 39.610775],
+     [-91.192142, 39.610776],
+     [-91.193036, 39.611668]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 2,
+    "BERM_ID": "5144000155",
+    "FC_SEGMENT_ID": "5104260001",
+    "SLOPE": null,
+    "WIDTH": null,
+    "DEPTH": null,
+    "BERMMAT": null,
+    "COMMENTS": "Landside",
+    "STATUS_IND": 5,
+    "LAST_EDITED_DATE": null,
+    "CREATED_USER": null,
+    "CREATED_DATE": null,
+    "LAST_EDITED_USER": null,
+    "BERM_TYPE": null,
+    "Shape__Length": 0.0013446516663037508
+   }
+  }
+ ]
+}

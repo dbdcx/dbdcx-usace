@@ -1,0 +1,80 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-79.703899, 41.427875],
+     [-79.703911, 41.427999],
+     [-79.70392, 41.428068],
+     [-79.703926, 41.428139],
+     [-79.703908, 41.42821],
+     [-79.703878, 41.428279],
+     [-79.702533, 41.428892]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 1,
+    "SEGMENT_ID": 4904000131,
+    "SEGMENT_NAME": "Oil City, PA - Ice Boom",
+    "SYSTEM_ID": 4905000127,
+    "SYSTEM_NAME": "Oil City, PA - Ice Boom",
+    "FRM_ID": 4942000065,
+    "STRUCTURE_TYPE": "Other",
+    "STATES": "Pennsylvania",
+    "COUNTIES": "Venango",
+    "COMMUNITY_NAMES": null,
+    "DIVISIONS": "Great Lakes and Ohio River Division",
+    "DISTRICTS": "Pittsburgh",
+    "FEMA_REGION_NAMES": "3",
+    "CONGRESSIONAL_DISTRICTS": null,
+    "AIANNH_NAMES": null,
+    "SPONSORS": "City of Oil City, PA",
+    "SPONSOR_ROLE": "Owner / sponsor",
+    "SPONSOR_TYPE": "Municipal Government",
+    "FLOOD_SOURCES": null,
+    "RESPONSIBLE_ORGANIZATION": "USACE - Pittsburgh District",
+    "Shape__Length": 0.0020890356490701283
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-79.683192, 41.491465],
+     [-79.683315, 41.491461],
+     [-79.684215, 41.491387],
+     [-79.685483, 41.491296]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 2,
+    "SEGMENT_ID": 4904000132,
+    "SEGMENT_NAME": "Oil City, PA - Ice Dam",
+    "SYSTEM_ID": 4905000128,
+    "SYSTEM_NAME": "Oil City, PA - Ice Dam",
+    "FRM_ID": 4942000066,
+    "STRUCTURE_TYPE": "Weir",
+    "STATES": "Pennsylvania",
+    "COUNTIES": "Venango",
+    "COMMUNITY_NAMES": null,
+    "DIVISIONS": "Great Lakes and Ohio River Division",
+    "DISTRICTS": "Pittsburgh",
+    "FEMA_REGION_NAMES": "3",
+    "CONGRESSIONAL_DISTRICTS": null,
+    "AIANNH_NAMES": null,
+    "SPONSORS": "City of Oil City, PA",
+    "SPONSOR_ROLE": "Owner / sponsor",
+    "SPONSOR_TYPE": "Municipal Government",
+    "FLOOD_SOURCES": null,
+    "RESPONSIBLE_ORGANIZATION": "USACE - Pittsburgh District",
+    "Shape__Length": 0.0022975593741435354
+   }
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 19685,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-90.27838, 29.990451],
+     [-90.278265, 29.990558]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 19685,
+    "SEGMENT_ID": 1604226005,
+    "SEGMENT_NAME": "West Return Segment",
+    "SYSTEM_ID": 1605995103,
+    "SYSTEM_NAME": "West Return Segment",
+    "ALIGN_ID": 300034909247,
+    "ALIGN_TYPE": "closure",
+    "NONPROJFEATURE": "No",
+    "SYSTEM_TYPE": "Levee System",
+    "STATES": "Louisiana",
+    "COUNTIES": "Jefferson",
+    "COMMUNITY_NAMES": "Kenner city",
+    "DIVISIONS": "Mississippi Valley Division",
+    "DISTRICTS": "New Orleans",
+    "FEMA_REGION_NAMES": "6",
+    "CONGRESSIONAL_DISTRICTS": "01, 02",
+    "AIANNH_NAMES": null,
+    "SPONSORS": "East Jefferson Levee District",
+    "SPONSOR_ROLE": "Owner / sponsor",
+    "SPONSOR_TYPE": "Public Utility",
+    "SYSTEM_IS_USACE": null,
+    "SEGMENT_IS_USACE": null,
+    "FLOOD_SOURCES": null,
+    "RESPONSIBLE_ORGANIZATION": "Louisiana",
+    "MRT_PROJECT": "No",
+    "Shape__Length": 0.0001574206392438564
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 19688,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-90.279956, 29.977399],
+     [-90.280054, 29.977543],
+     [-90.280036, 29.978935]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 19688,
+    "SEGMENT_ID": 1604226005,
+    "SEGMENT_NAME": "West Return Segment",
+    "SYSTEM_ID": 1605995103,
+    "SYSTEM_NAME": "West Return Segment",
+    "ALIGN_ID": 300034909103,
+    "ALIGN_TYPE": "floodwall",
+    "NONPROJFEATURE": "No",
+    "SYSTEM_TYPE": "Levee System",
+    "STATES": "Louisiana",
+    "COUNTIES": "Jefferson",
+    "COMMUNITY_NAMES": "Kenner city",
+    "DIVISIONS": "Mississippi Valley Division",
+    "DISTRICTS": "New Orleans",
+    "FEMA_REGION_NAMES": "6",
+    "CONGRESSIONAL_DISTRICTS": "01, 02",
+    "AIANNH_NAMES": null,
+    "SPONSORS": "East Jefferson Levee District",
+    "SPONSOR_ROLE": "Owner / sponsor",
+    "SPONSOR_TYPE": "Public Utility",
+    "SYSTEM_IS_USACE": null,
+    "SEGMENT_IS_USACE": null,
+    "FLOOD_SOURCES": null,
+    "RESPONSIBLE_ORGANIZATION": "Louisiana",
+    "MRT_PROJECT": "No",
+    "Shape__Length": 0.0015657017356388034
+   }
+  }
+ ]
+}

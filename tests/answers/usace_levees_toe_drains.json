@@ -1,0 +1,56 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-123.241374, 46.136099],
+     [-123.241598, 46.136052]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 1,
+    "SEGMENT_ID": 5004410004,
+    "SEGMENT_NAME": "Midland - Columbia River Levee",
+    "SYSTEM_ID": 5005000010,
+    "SYSTEM_NAME": "Midland",
+    "TOE_DRAIN_ID": 5026410002,
+    "DRAIN_LENGTH_FEET": 60,
+    "CONSTRUCTION_YEAR": 1967,
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": null,
+    "RESPONSIBLE_ORGANIZATION": "USACE - Portland District",
+    "Shape__Length": 0.00022916720967514783
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-123.235671, 46.137414],
+     [-123.237127, 46.136941],
+     [-123.237129, 46.13694]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 2,
+    "SEGMENT_ID": 5004410004,
+    "SEGMENT_NAME": "Midland - Columbia River Levee",
+    "SYSTEM_ID": 5005000010,
+    "SYSTEM_NAME": "Midland",
+    "TOE_DRAIN_ID": 5026410001,
+    "DRAIN_LENGTH_FEET": 400,
+    "CONSTRUCTION_YEAR": 1967,
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": null,
+    "RESPONSIBLE_ORGANIZATION": "USACE - Portland District",
+    "Shape__Length": 0.0015330294609779008
+   }
+  }
+ ]
+}

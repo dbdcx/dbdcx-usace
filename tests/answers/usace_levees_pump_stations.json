@@ -1,0 +1,53 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 1858,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-90.157265, 29.974233]
+   },
+   "properties": {
+    "OBJECTID": 1858,
+    "SEGMENT_ID": 4404000504,
+    "SEGMENT_NAME": "East Jefferson LD - New Orleans East Bank",
+    "SYSTEM_ID": 4405000556,
+    "SYSTEM_NAME": "New Orleans East Bank",
+    "PUMPSTATION_NAME": "Airline PS",
+    "PUMPSTATION_ID": 4414000349,
+    "NUMBER_PUMPS": null,
+    "CONSTRUCTION_YEAR": null,
+    "PUMP_CAPACITY": null,
+    "BACKUP_POWER": "No",
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": "Heads-up digitizing",
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1860,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-90.022861, 29.981806]
+   },
+   "properties": {
+    "OBJECTID": 1860,
+    "SEGMENT_ID": 4404000505,
+    "SEGMENT_NAME": "Orleans LD - New Orleans East Bank (Orleans Metro Subbasin)",
+    "SYSTEM_ID": 4405000556,
+    "SYSTEM_NAME": "New Orleans East Bank",
+    "PUMPSTATION_NAME": "OP#19 PS",
+    "PUMPSTATION_ID": 4414000021,
+    "NUMBER_PUMPS": 5,
+    "CONSTRUCTION_YEAR": null,
+    "PUMP_CAPACITY": 3650,
+    "BACKUP_POWER": "Yes",
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": "Heads-up digitizing",
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District"
+   }
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+# Hyper knows the columns of every function. No row is asked for, so no request is sent
+query N
+SELECT count(*) FROM (SELECT * FROM usace_dams('-95.6,29.6,-95.2,29.9') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_boreholes('-90.2,29.9125,-90.0,30.0375') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_levee_stations('-90.15,29.94375,-90.05,30.00625') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_piezometers('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_pipe_gates('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_pump_stations('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_relief_wells('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_crossings('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_alignment_lines('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_closure_structures('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_cross_sections('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_embankments('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_floodwalls('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_frm_lines('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_pipes('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_system_routes('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_toe_drains('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_berms('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_levees_leveed_areas('-90.3,29.85,-89.9,30.1') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_locks('-92.0,29.0,-88.0,32.0') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM usace_ports('-95.6,29.6,-95.2,29.9') LIMIT 0)
+----
+0
+
+# No bbox
+statement error 42P13 user
+SELECT * FROM usace_dams('1,2,3')

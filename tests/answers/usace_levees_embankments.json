@@ -1,0 +1,89 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 31,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-89.996282, 29.972911],
+     [-89.982955, 29.98631],
+     [-89.989177, 29.988953],
+     [-89.996834, 29.973639]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 31,
+    "SEGMENT_ID": 1604244001,
+    "SEGMENT_NAME": "Old Jackson Levee",
+    "SYSTEM_ID": 1605995090,
+    "SYSTEM_NAME": "Old Jackson Levee",
+    "EMBANK_ID": 1601000367,
+    "SLOPE_LANDSIDE": null,
+    "SLOPE_WATERSIDE": null,
+    "PRIMARY_MATERIAL": null,
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": "LIDAR",
+    "GAGE_CODE": null,
+    "GAGE_OWNER": null,
+    "STATES": "Louisiana",
+    "COUNTIES": "St. Bernard",
+    "COMMUNITY_NAMES": "St. Bernard Parish",
+    "DIVISIONS": "Mississippi Valley Division",
+    "DISTRICTS": "New Orleans",
+    "FEMA_REGION_NAMES": "6",
+    "CONGRESSIONAL_DISTRICTS": "02",
+    "AIANNH_NAMES": null,
+    "SPONSORS": "Lake Borgne Basin Levee District",
+    "SPONSOR_ROLE": "Owner / sponsor",
+    "SPONSOR_TYPE": "Municipal Government",
+    "FLOOD_SOURCES": "Gulf of America",
+    "RESPONSIBLE_ORGANIZATION": "Louisiana",
+    "Shape__Length": 0.04485207447534835
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 18466,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-90.009838, 29.87221],
+     [-90.009837, 29.87221],
+     [-90.00982, 29.872212],
+     [-90.009819, 29.872213]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 18466,
+    "SEGMENT_ID": 4404000576,
+    "SEGMENT_NAME": "Plaquemines LD - New Orleans West Bank (West Side Algiers Canal)",
+    "SYSTEM_ID": 4405000557,
+    "SYSTEM_NAME": "New Orleans West Bank",
+    "EMBANK_ID": 4401012744,
+    "SLOPE_LANDSIDE": null,
+    "SLOPE_WATERSIDE": null,
+    "PRIMARY_MATERIAL": "Earthen",
+    "SURVEY_DATE": 1524614400000,
+    "DATA_SOURCE": "Surveyed using RTK GPS",
+    "GAGE_CODE": null,
+    "GAGE_OWNER": null,
+    "STATES": null,
+    "COUNTIES": "Jefferson, Plaquemines, St. Charles",
+    "COMMUNITY_NAMES": "Jefferson Parish, Plaquemines Parish",
+    "DIVISIONS": null,
+    "DISTRICTS": "New Orleans",
+    "FEMA_REGION_NAMES": "6",
+    "CONGRESSIONAL_DISTRICTS": "01, 02",
+    "AIANNH_NAMES": null,
+    "SPONSORS": "Lafourche Basin Levee District, Plaquemines Levee District, Southeast Louisiana Flood Protection Authority - West, St. Charles Parish",
+    "SPONSOR_ROLE": "Owner / sponsor;Owner / sponsor",
+    "SPONSOR_TYPE": "Municipal Government;State Government",
+    "FLOOD_SOURCES": null,
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District",
+    "Shape__Length": 1.9677567504950163e-05
+   }
+  }
+ ]
+}

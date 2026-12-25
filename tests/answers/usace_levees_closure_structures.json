@@ -1,0 +1,90 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 1514,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-90.280036, 29.978935],
+     [-90.280025, 29.97907]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 1514,
+    "SEGMENT_ID": 1604226005,
+    "SEGMENT_NAME": "West Return Segment",
+    "SYSTEM_ID": 1605995103,
+    "SYSTEM_NAME": "West Return Segment",
+    "CLOSURE_ID": 1603226002,
+    "CLOSURE_NAME": "Jefferson County Closure Gate 1",
+    "HEIGHT_FEET": null,
+    "WIDTH_FEET": null,
+    "CLOSURE_USE": null,
+    "CLOSURE_TYPE": null,
+    "SURVEY_DATE": null,
+    "DATA_SOURCE": "LIDAR",
+    "GAGE_CODE": null,
+    "GAGE_OWNER": null,
+    "STATES": "Louisiana",
+    "COUNTIES": "Jefferson",
+    "COMMUNITY_NAMES": "Kenner city",
+    "DIVISIONS": "Mississippi Valley Division",
+    "DISTRICTS": "New Orleans",
+    "FEMA_REGION_NAMES": "6",
+    "CONGRESSIONAL_DISTRICTS": "01, 02",
+    "AIANNH_NAMES": null,
+    "SPONSORS": "East Jefferson Levee District",
+    "SPONSOR_ROLE": "Owner / sponsor",
+    "SPONSOR_TYPE": "Public Utility",
+    "FLOOD_SOURCES": null,
+    "RESPONSIBLE_ORGANIZATION": "Louisiana",
+    "Shape__Length": 0.00013600014821471773
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2524,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-90.008285, 29.870756],
+     [-90.008251, 29.870731],
+     [-90.008218, 29.870707]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 2524,
+    "SEGMENT_ID": 4404000515,
+    "SEGMENT_NAME": "Plaquemines LD - New Orleans West Bank",
+    "SYSTEM_ID": 4405000557,
+    "SYSTEM_NAME": "New Orleans West Bank",
+    "CLOSURE_ID": 4410012884,
+    "CLOSURE_NAME": "ACE02",
+    "HEIGHT_FEET": 6.5413333300000005,
+    "WIDTH_FEET": 28.285,
+    "CLOSURE_USE": null,
+    "CLOSURE_TYPE": "Swing Single",
+    "SURVEY_DATE": 1524614400000,
+    "DATA_SOURCE": "Surveyed using RTK GPS",
+    "GAGE_CODE": null,
+    "GAGE_OWNER": null,
+    "STATES": "Louisiana",
+    "COUNTIES": "Plaquemines",
+    "COMMUNITY_NAMES": "Plaquemines Parish",
+    "DIVISIONS": "Mississippi Valley Division",
+    "DISTRICTS": "New Orleans",
+    "FEMA_REGION_NAMES": "6",
+    "CONGRESSIONAL_DISTRICTS": "01, 02",
+    "AIANNH_NAMES": null,
+    "SPONSORS": "Lafourche Basin Levee District, Plaquemines Levee District, Southeast Louisiana Flood Protection Authority - West, St. Charles Parish",
+    "SPONSOR_ROLE": "Owner / sponsor;Owner / sponsor",
+    "SPONSOR_TYPE": "Municipal Government;State Government",
+    "FLOOD_SOURCES": "Gulf of America, Mississippi River",
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District",
+    "Shape__Length": 8.347605005417249e-05
+   }
+  }
+ ]
+}

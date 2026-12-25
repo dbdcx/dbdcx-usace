@@ -1,0 +1,47 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 411269,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-90.06065, 29.958421]
+   },
+   "properties": {
+    "OBJECTID": 411269,
+    "SEGMENT_ID": 4404000505,
+    "SEGMENT_NAME": "Orleans LD - New Orleans East Bank (Orleans Metro Subbasin)",
+    "SYSTEM_ID": 4405000556,
+    "SYSTEM_NAME": "New Orleans East Bank",
+    "LEVEE_STATION_ID": 4413037463,
+    "LEVEE_STATION_CODE": "488+00 (OLD)",
+    "STATION_ELEVATION": null,
+    "CAPTURE_STATION_ELEVATION": null,
+    "DATA_SOURCE": null,
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 411338,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-90.050068, 29.955245]
+   },
+   "properties": {
+    "OBJECTID": 411338,
+    "SEGMENT_ID": 4404000513,
+    "SEGMENT_NAME": "Algiers LD - New Orleans West Bank (West Side Algiers Canal)",
+    "SYSTEM_ID": 4405000557,
+    "SYSTEM_NAME": "New Orleans West Bank",
+    "LEVEE_STATION_ID": 4413037744,
+    "LEVEE_STATION_CODE": "68+00 (ALD)",
+    "STATION_ELEVATION": null,
+    "CAPTURE_STATION_ELEVATION": null,
+    "DATA_SOURCE": null,
+    "RESPONSIBLE_ORGANIZATION": "USACE - New Orleans District"
+   }
+  }
+ ]
+}
