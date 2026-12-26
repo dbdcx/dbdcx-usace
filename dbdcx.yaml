@@ -15,15 +15,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_boreholes
     kind: table
@@ -31,15 +37,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_levee_stations
     kind: table
@@ -47,15 +59,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_piezometers
     kind: table
@@ -63,15 +81,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_pipe_gates
     kind: table
@@ -79,15 +103,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_pump_stations
     kind: table
@@ -95,15 +125,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_relief_wells
     kind: table
@@ -111,15 +147,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_crossings
     kind: table
@@ -127,15 +169,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_alignment_lines
     kind: table
@@ -143,15 +191,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_closure_structures
     kind: table
@@ -159,15 +213,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_cross_sections
     kind: table
@@ -175,15 +235,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_embankments
     kind: table
@@ -191,15 +257,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_floodwalls
     kind: table
@@ -207,15 +279,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_frm_lines
     kind: table
@@ -223,15 +301,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_pipes
     kind: table
@@ -239,15 +323,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_system_routes
     kind: table
@@ -255,15 +345,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_toe_drains
     kind: table
@@ -271,15 +367,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_berms
     kind: table
@@ -287,15 +389,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_levees_leveed_areas
     kind: table
@@ -303,15 +411,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_locks
     kind: table
@@ -319,15 +433,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
   - name: usace_ports
     kind: table
@@ -335,15 +455,21 @@ functions:
     parameters:
       - name: bbox
         type: {name: array, element: double}
+        description: The area as ARRAY[west, south, east, north] in degrees of longitude and latitude.
       - name: where
         type: varchar
         optional: true
+        description: An ArcGIS WHERE clause on the fields of the layer. Without it, all features of the area.
       - name: max_allowable_offset
         type: double
         optional: true
+        description: >
+          How far the outlines may move when they are simplified, in degrees: 0.0001, the default, is about 10 m, and
+          0 keeps every detail.
       - name: page_size
         type: bigint
         optional: true
+        description: The features per request, at least 1. Without it, 1000. The service returns at most 2000.
 
 examples:
   - title: "Dams of the National Inventory of Dams"
