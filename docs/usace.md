@@ -46,12 +46,12 @@ The host has to grant the functions the origins `https://services2.arcgis.com` a
 `usace_dams(bbox, where => …, max_allowable_offset => …, page_size => …)`: Dams of the National Inventory of Dams.
 
 ```sql
-SELECT * FROM usace_dams('-95.6,29.6,-95.2,29.9') LIMIT 10
+SELECT * FROM usace_dams(ARRAY[-95.6, 29.6, -95.2, 29.9]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -62,7 +62,7 @@ SELECT * FROM usace_dams('-95.6,29.6,-95.2,29.9') LIMIT 10
 | `NIDID` | varchar | The official National Inventory of Dams ID (NID ID) identification number for the dam. The first two characters of the identity are the two-letter state abbreviation, based on the location of the dam. The last five to six characters of the identity are a unique number (AB#####) |
 | `OTHER_STRUCTURE_ID` | varchar | The identification number (S001, S002, etc.) of a separate structure, such as a saddle dam or dike, associated with the dam project. This field applies only to saddle dams, dikes or other separate structures associated with a primary dam. This field is blank for all other dams |
 | `FEDERAL_ID` | varchar | The unique identifier for each dam record. For saddle dams, dikes or other separate structures associated with the dam project, it is a concatenation of the primary dam’s NID ID and the Other Structure ID. For all other dams, it is the NID ID. |
-| `DATA_UPDATED` | bigint | Date data was submitted to the US Army Corps of Engineers for inclusion to the NID or date the regulatory agency updated the online NID database |
+| `DATA_UPDATED` | timestamp with time zone | Date data was submitted to the US Army Corps of Engineers for inclusion to the NID or date the regulatory agency updated the online NID database |
 | `NAME` | varchar | The official name of the dam. No abbreviations unless the abbreviation is a part of the official name. For dams that do not have an official name, the popular name is used |
 | `OTHER_NAMES` | varchar | Names other than the official name (i.e., reservoir name) of the dam in common use. Multiple names are separated by a semi-colon. Blank if not applicable |
 | `OWNER_TYPES` | varchar | Category describing the dam owner(s) |
@@ -122,13 +122,13 @@ SELECT * FROM usace_dams('-95.6,29.6,-95.2,29.9') LIMIT 10
 | `YEARS_MODIFIED` | varchar | Year (four digits) when major modifications or rehabilitation of dam or major control structures were completed. Major modifications are defined as a structural, foundation, or mechanical construction activity which significantly restores the project to original condition; changes the project’s ope… |
 | `OUTLET_GATES` | varchar | Category describing the type of (1) spillway and (2) controlled outlet gates, if any |
 | `ASSOCIATED_STRUCTURES` | varchar | Number of separate structures associated with this dam project |
-| `LAST_INSPECTION_DATE` | bigint | Date of the most recent periodic or comprehensive inspection of the dam prior to the National Inventory of Dams (NID) data transmittal by the submitting agency |
+| `LAST_INSPECTION_DATE` | timestamp with time zone | Date of the most recent periodic or comprehensive inspection of the dam prior to the National Inventory of Dams (NID) data transmittal by the submitting agency |
 | `INSPECTION_FREQUENCY` | bigint | The scheduled frequency interval for periodic or comprehensive inspections, in years |
 | `HAZARD_POTENTIAL` | varchar | Category to indicate the potential hazard to the downstream area resulting from failure or mis-operation of the dam or facilities. It reflects probable loss of human life and impacts on economic, environmental, and lifeline interests. The hazard potential does not speak to the condition of the dam… |
 | `CONDITION_ASSESSMENT` | varchar | Assessment that best describes the condition of the dam based on available information |
-| `CONDITION_ASSESS_DATE` | bigint | Date of the most recent assessment of the dam prior to the NID data transmittal by the submitting agency |
+| `CONDITION_ASSESS_DATE` | timestamp with time zone | Date of the most recent assessment of the dam prior to the NID data transmittal by the submitting agency |
 | `EAP_PREPARED` | varchar | Indicates whether this dam has an Emergency Action Plan (EAP) developed by the dam owner. An EAP is defined as a plan of action to be taken to reduce the potential for property damage and loss of life in an area affected by a dam failure or large flood |
-| `EAP_LAST_REV_DATE` | bigint | Indicates whether this dam has an Emergency Action Plan (EAP) developed by the dam owner. An EAP is defined as a plan of action to be taken to reduce the potential for property damage and loss of life in an area affected by a dam failure or large flood |
+| `EAP_LAST_REV_DATE` | timestamp with time zone | Indicates whether this dam has an Emergency Action Plan (EAP) developed by the dam owner. An EAP is defined as a plan of action to be taken to reduce the potential for property damage and loss of life in an area affected by a dam failure or large flood |
 | `FORMER_NAMES` | varchar | Previous reservoir or dam name(s), if changed. Multiple names are separated by a semi-colon |
 | `IS_ASSOCIATED_STRUCTURE` | varchar | Calculated field: Listed as Yes if there is an Other Structure ID to indicate the dam is a separate/associated structure to a primary dam. |
 | `AIANNH` | varchar | Name of federally recognized American Indian reservations and off-reservation trust land areas, state-recognized American Indian reservations, or Hawaiian home lands (HHLs). |
@@ -136,7 +136,7 @@ SELECT * FROM usace_dams('-95.6,29.6,-95.2,29.9') LIMIT 10
 | `BUILT_UNDER_SEC_OF_AG_AUTH` | varchar | Indicating whether this dam was designed and built by the Natural Resources Conservation Service (NRCS) through one of the four Watershed Program authorizations. |
 | `NRCS_WATERSHED_DAM_AUTH` | varchar | If this dam was designed and built by the Natural Resources Conservation Service (NRCS) through one of the four Watershed Program authorizations, the specific authorization is listed. |
 | `OPERATIONAL_STATUS` | varchar | Category that best describes the operational or remediation activities of the dam based on available information. |
-| `OPERATIONAL_STATUS_DATE` | bigint | Date of the most recent operational status assessment of the dam prior to the NID data transmittal by the submitting agency. |
+| `OPERATIONAL_STATUS_DATE` | timestamp with time zone | Date of the most recent operational status assessment of the dam prior to the NID data transmittal by the submitting agency. |
 | `WEBSITE_URL` | varchar | Web Site for more information on specific dam or regulatory agency. |
 | `geometry` | varchar (WKT) | esriGeometryPoint, EPSG:4326 |
 
@@ -145,12 +145,12 @@ SELECT * FROM usace_dams('-95.6,29.6,-95.2,29.9') LIMIT 10
 `usace_levees_boreholes(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: boreholes.
 
 ```sql
-SELECT * FROM usace_levees_boreholes('-90.2,29.9125,-90.0,30.0375') LIMIT 10
+SELECT * FROM usace_levees_boreholes(ARRAY[-90.2, 29.9125, -90.0, 30.0375]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -164,14 +164,14 @@ SELECT * FROM usace_levees_boreholes('-90.2,29.9125,-90.0,30.0375') LIMIT 10
 | `SYSTEM_NAME` | varchar | Name of the levee system the feature belongs to. |
 | `BOREHOLE_ID` | double | Unique id of the borehole. NLD key: first two digits = responsible organization (e.g. 34 = Jacksonville, 50 = Portland), next two = feature class, last six = sequence number (state keys use a 4-digit prefix). |
 | `LEVEE_STATION_CODE` | varchar | Stationing in feet along the levee from its designated starting point, written like 120+00. |
-| `START_DATE` | bigint | Date drilling of the borehole started. |
-| `COMPLETION_DATE` | bigint | Date drilling of the borehole was completed. |
+| `START_DATE` | timestamp with time zone | Date drilling of the borehole started. |
+| `COMPLETION_DATE` | timestamp with time zone | Date drilling of the borehole was completed. |
 | `REFERENCE_PT_ELEVATION` | double | Elevation of the borehole's reference point (NLD convention: feet, NAVD 88). |
 | `REFERENCE_PT_DESCRIPTION` | varchar | Description of the borehole's reference point. |
 | `GROUND_SURF_ELEVATION` | double | Ground surface elevation at the borehole (NLD convention: feet, NAVD 88). |
 | `TOTAL_DEPTH` | double | The total depth in feet of the borehole or boring, measured from the ground surface to the bottom of the borehole or boring |
 | `FEATURE_DESC` | varchar | A description of the boring that includes a local identifier in filing system |
-| `SURVEY_DATE` | bigint | Date of the survey. |
+| `SURVEY_DATE` | timestamp with time zone | Date of the survey. |
 | `DATA_SOURCE` | varchar | Method used to capture the feature: Digitized off of quad sheets, Surveyed using RTK GPS, Surveyed using Total Station, Surveyed using mapping grade GPS, LIDAR, Heads-up digitizing, Design Coordinates, Other, … |
 | `TYPE` | varchar | A general classification field used to describe the type of feature, structure, or data element. |
 | `BORING_METHOD` | varchar | Boring method: Auger Boring, Core Boring, Core Boring with SPT, Cone Penetration Test Probe, Hand Auger, Power Auger, Wash Boring, Test Pit, … |
@@ -183,12 +183,12 @@ SELECT * FROM usace_levees_boreholes('-90.2,29.9125,-90.0,30.0375') LIMIT 10
 `usace_levees_levee_stations(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: levee stations.
 
 ```sql
-SELECT * FROM usace_levees_levee_stations('-90.15,29.94375,-90.05,30.00625') LIMIT 10
+SELECT * FROM usace_levees_levee_stations(ARRAY[-90.15, 29.94375, -90.05, 30.00625]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -213,12 +213,12 @@ SELECT * FROM usace_levees_levee_stations('-90.15,29.94375,-90.05,30.00625') LIM
 `usace_levees_piezometers(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: piezometers.
 
 ```sql
-SELECT * FROM usace_levees_piezometers('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_piezometers(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -235,7 +235,7 @@ SELECT * FROM usace_levees_piezometers('-90.3,29.85,-89.9,30.1') LIMIT 10
 | `LEVEE_STATION_CODE` | varchar | Stationing in feet along the levee from its designated starting point, written like 120+00. |
 | `TOP_ELEVATION_FEET` | double | Elevation at the top of the piezometer tube, in feet. |
 | `TUBE_TIP_ELEVATION_FEET` | double | Elevation at the tip (bottom) of the piezometer tube, in feet. |
-| `SURVEY_DATE` | bigint | Date of the survey. |
+| `SURVEY_DATE` | timestamp with time zone | Date of the survey. |
 | `DATA_SOURCE` | varchar | Method used to capture the feature: Digitized off of quad sheets, Surveyed using RTK GPS, Surveyed using Total Station, Surveyed using mapping grade GPS, LIDAR, Heads-up digitizing, Design Coordinates, Other, … |
 | `LOCATION_OFFSET` | double | Offset of the piezometer from the levee center, in feet. |
 | `RESPONSIBLE_ORGANIZATION` | varchar | Organization responsible for the record in the NLD: a USACE district, a FEMA region, a state, or another agency (e.g. Bureau of Reclamation, National Park Service, IBWC). |
@@ -246,12 +246,12 @@ SELECT * FROM usace_levees_piezometers('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_levees_pipe_gates(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: pipe gates.
 
 ```sql
-SELECT * FROM usace_levees_pipe_gates('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_pipe_gates(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -267,7 +267,7 @@ SELECT * FROM usace_levees_pipe_gates('-90.3,29.85,-89.9,30.1') LIMIT 10
 | `PIPE_ID` | double | Id of the pipe (Pipes layer) the gate is attached to. |
 | `LEVEE_STATION_CODE` | varchar | Stationing in feet along the levee from its designated starting point, written like 120+00. |
 | `GATE_TYPE` | varchar | Type of gate: Flap Gate, Sluice Gate, Flap Gate and Sluice Gate, Gate Wells, Other. |
-| `SURVEY_DATE` | bigint | Date of the survey. |
+| `SURVEY_DATE` | timestamp with time zone | Date of the survey. |
 | `DATA_SOURCE` | varchar | Method used to capture the feature: Digitized off of quad sheets, Surveyed using RTK GPS, Surveyed using Total Station, Surveyed using mapping grade GPS, LIDAR, Heads-up digitizing, Design Coordinates, Other, … |
 | `RESPONSIBLE_ORGANIZATION` | varchar | Organization responsible for the record in the NLD: a USACE district, a FEMA region, a state, or another agency (e.g. Bureau of Reclamation, National Park Service, IBWC). |
 | `geometry` | varchar (WKT) | esriGeometryPoint, EPSG:4326 |
@@ -277,12 +277,12 @@ SELECT * FROM usace_levees_pipe_gates('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_levees_pump_stations(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: pump stations.
 
 ```sql
-SELECT * FROM usace_levees_pump_stations('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_pump_stations(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -300,7 +300,7 @@ SELECT * FROM usace_levees_pump_stations('-90.3,29.85,-89.9,30.1') LIMIT 10
 | `CONSTRUCTION_YEAR` | bigint | Year the pump station was completed or first opened. |
 | `PUMP_CAPACITY` | double | Combined pumping capacity of all pumps at the maximum design head, in gallons per minute (GPM). |
 | `BACKUP_POWER` | varchar | For electric-motor-driven pumps, whether there is a backup generator: Yes or No. |
-| `SURVEY_DATE` | bigint | Date of the survey. |
+| `SURVEY_DATE` | timestamp with time zone | Date of the survey. |
 | `DATA_SOURCE` | varchar | Method used to capture the feature: Digitized off of quad sheets, Surveyed using RTK GPS, Surveyed using Total Station, Surveyed using mapping grade GPS, LIDAR, Heads-up digitizing, Design Coordinates, Other, … |
 | `RESPONSIBLE_ORGANIZATION` | varchar | Organization responsible for the record in the NLD: a USACE district, a FEMA region, a state, or another agency (e.g. Bureau of Reclamation, National Park Service, IBWC). |
 | `geometry` | varchar (WKT) | esriGeometryPoint, EPSG:4326 |
@@ -310,12 +310,12 @@ SELECT * FROM usace_levees_pump_stations('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_levees_relief_wells(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: relief wells.
 
 ```sql
-SELECT * FROM usace_levees_relief_wells('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_relief_wells(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -333,7 +333,7 @@ SELECT * FROM usace_levees_relief_wells('-90.3,29.85,-89.9,30.1') LIMIT 10
 | `WELL_DEPTH_FEET` | double | Depth of the relief well from the top of the casing, in feet. |
 | `TOP_ELEVATION_FEET` | double | Elevation at the top of the well, in feet. |
 | `WELL_DIAMETER_INCHES` | double | Design diameter of the well, in inches. |
-| `SURVEY_DATE` | bigint | Date of the survey. |
+| `SURVEY_DATE` | timestamp with time zone | Date of the survey. |
 | `DATA_SOURCE` | varchar | Method used to capture the feature: Digitized off of quad sheets, Surveyed using RTK GPS, Surveyed using Total Station, Surveyed using mapping grade GPS, LIDAR, Heads-up digitizing, Design Coordinates, Other, … |
 | `RESPONSIBLE_ORGANIZATION` | varchar | Organization responsible for the record in the NLD: a USACE district, a FEMA region, a state, or another agency (e.g. Bureau of Reclamation, National Park Service, IBWC). |
 | `geometry` | varchar (WKT) | esriGeometryPoint, EPSG:4326 |
@@ -343,12 +343,12 @@ SELECT * FROM usace_levees_relief_wells('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_levees_crossings(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: crossings.
 
 ```sql
-SELECT * FROM usace_levees_crossings('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_crossings(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -362,15 +362,15 @@ SELECT * FROM usace_levees_crossings('-90.3,29.85,-89.9,30.1') LIMIT 10
 | `SYSTEM_NAME` | varchar | Name of the levee system the feature belongs to. |
 | `CROSSING_ID` | double | Unique id of the crossing. NLD key: first two digits = responsible organization (e.g. 34 = Jacksonville, 50 = Portland), next two = feature class, last six = sequence number (state keys use a 4-digit prefix). |
 | `LEVEE_STATION_CODE` | varchar | Stationing in feet along the levee from its designated starting point, written like 120+00. |
-| `DATE_BUILT` | bigint | Date the crossing was first installed. |
+| `DATE_BUILT` | timestamp with time zone | Date the crossing was first installed. |
 | `WIDTH` | double | Width or diameter of the crossing, in feet. |
 | `CLEARANCE` | double | Estimated vertical distance from the top of protection to the crossing, in feet. |
 | `PERMITTED_IND` | double | Whether there is a permit for the crossing: 1 = Yes, 0 = No. |
-| `PERMIT_DATE` | bigint | Date of the permit. |
+| `PERMIT_DATE` | timestamp with time zone | Date of the permit. |
 | `PERMIT_NUM` | varchar | Permit number. |
 | `CROSSING_TYPE` | varchar | Crossing type: Road, Railroad, Pipeline, Utility, Other. |
 | `CROSSING_PATH` | varchar | How the crossing passes the levee: Above, Below, Over, Through. |
-| `SURVEY_DATE` | bigint | Date of the survey. |
+| `SURVEY_DATE` | timestamp with time zone | Date of the survey. |
 | `DATA_SOURCE` | varchar | Method used to capture the feature: Digitized off of quad sheets, Surveyed using RTK GPS, Surveyed using Total Station, Surveyed using mapping grade GPS, LIDAR, Heads-up digitizing, Design Coordinates, Other, … |
 | `RESPONSIBLE_ORGANIZATION` | varchar | Organization responsible for the record in the NLD: a USACE district, a FEMA region, a state, or another agency (e.g. Bureau of Reclamation, National Park Service, IBWC). |
 | `geometry` | varchar (WKT) | esriGeometryPoint, EPSG:4326 |
@@ -380,12 +380,12 @@ SELECT * FROM usace_levees_crossings('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_levees_alignment_lines(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: alignment lines.
 
 ```sql
-SELECT * FROM usace_levees_alignment_lines('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_alignment_lines(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -425,12 +425,12 @@ SELECT * FROM usace_levees_alignment_lines('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_levees_closure_structures(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: closure structures.
 
 ```sql
-SELECT * FROM usace_levees_closure_structures('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_closure_structures(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -448,7 +448,7 @@ SELECT * FROM usace_levees_closure_structures('-90.3,29.85,-89.9,30.1') LIMIT 10
 | `WIDTH_FEET` | double | Overall width of the closure, in feet. |
 | `CLOSURE_USE` | varchar | What the closed opening is used for: Road, Railroad, Pedestrian, Bike, Trail, Other. |
 | `CLOSURE_TYPE` | varchar | Type of closure: Swing Single, Swing Double, Miter Hinge, Roll 2 Wheel, Stoplog, Sandbag, Removable Panel, Sector Gate, Vertical Lift, … |
-| `SURVEY_DATE` | bigint | Date of the survey. |
+| `SURVEY_DATE` | timestamp with time zone | Date of the survey. |
 | `DATA_SOURCE` | varchar | Method used to capture the feature: Digitized off of quad sheets, Surveyed using RTK GPS, Surveyed using Total Station, Surveyed using mapping grade GPS, LIDAR, Heads-up digitizing, Design Coordinates, Other, … |
 | `GAGE_CODE` | varchar | Identification number of the controlling river gage; should match the USACE CWMS water management database. |
 | `GAGE_OWNER` | varchar | Name of the owner of the controlling gage. |
@@ -473,12 +473,12 @@ SELECT * FROM usace_levees_closure_structures('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_levees_cross_sections(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: cross sections.
 
 ```sql
-SELECT * FROM usace_levees_cross_sections('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_cross_sections(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -501,12 +501,12 @@ SELECT * FROM usace_levees_cross_sections('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_levees_embankments(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: embankments.
 
 ```sql
-SELECT * FROM usace_levees_embankments('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_embankments(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -522,7 +522,7 @@ SELECT * FROM usace_levees_embankments('-90.3,29.85,-89.9,30.1') LIMIT 10
 | `SLOPE_LANDSIDE` | varchar | Landside slope ratio of the levee, e.g. 3:1. |
 | `SLOPE_WATERSIDE` | varchar | Waterside slope ratio of the levee, e.g. 3:1. |
 | `PRIMARY_MATERIAL` | varchar | Primary material used to build the levee: Earthen, Clay, Sand, Concrete, Cinderblock, Sheet Metal, Wood, Logs, … |
-| `SURVEY_DATE` | bigint | Date of the survey. |
+| `SURVEY_DATE` | timestamp with time zone | Date of the survey. |
 | `DATA_SOURCE` | varchar | Method used to capture the feature: Digitized off of quad sheets, Surveyed using RTK GPS, Surveyed using Total Station, Surveyed using mapping grade GPS, LIDAR, Heads-up digitizing, Design Coordinates, Other, … |
 | `GAGE_CODE` | varchar | Identification number of the controlling river gage; should match the USACE CWMS water management database. |
 | `GAGE_OWNER` | varchar | Name of the owner of the controlling gage. |
@@ -547,12 +547,12 @@ SELECT * FROM usace_levees_embankments('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_levees_floodwalls(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: floodwalls.
 
 ```sql
-SELECT * FROM usace_levees_floodwalls('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_floodwalls(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -570,7 +570,7 @@ SELECT * FROM usace_levees_floodwalls('-90.3,29.85,-89.9,30.1') LIMIT 10
 | `WALL_WIDTH_FEET` | double | Width of the wall structure measured in feet. |
 | `WALLTYPE` | varchar | Type of floodwall: I-Wall, T-Wall, L-Wall, Other. |
 | `PRIMARY_MATERIAL` | varchar | Primary material used to build the floodwall: Concrete, Sheet Metal, Brick, Cinderblock, Aluminum, Earthen, Wood, … |
-| `SURVEY_DATE` | bigint | Date of the survey. |
+| `SURVEY_DATE` | timestamp with time zone | Date of the survey. |
 | `DATA_SOURCE` | varchar | Method used to capture the feature: Digitized off of quad sheets, Surveyed using RTK GPS, Surveyed using Total Station, Surveyed using mapping grade GPS, LIDAR, Heads-up digitizing, Design Coordinates, Other, … |
 | `GAGE_CODE` | varchar | Identification number of the controlling river gage; should match the USACE CWMS water management database. |
 | `GAGE_OWNER` | varchar | Name of the owner of the controlling gage. |
@@ -595,12 +595,12 @@ SELECT * FROM usace_levees_floodwalls('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_levees_frm_lines(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: flood risk management lines.
 
 ```sql
-SELECT * FROM usace_levees_frm_lines('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_frm_lines(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -635,12 +635,12 @@ SELECT * FROM usace_levees_frm_lines('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_levees_pipes(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: pipes.
 
 ```sql
-SELECT * FROM usace_levees_pipes('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_pipes(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -661,7 +661,7 @@ SELECT * FROM usace_levees_pipes('-90.3,29.85,-89.9,30.1') LIMIT 10
 | `CONSTRUCTION_YEAR` | bigint | Year construction was completed. |
 | `INLET_INVERT_ELEVATION_FEET` | double | Invert elevation at the inlet of the pipe, in feet. |
 | `OUTLET_INVERT_ELEVATION_FEET` | double | Invert elevation at the outlet of the pipe, in feet. |
-| `SURVEY_DATE` | bigint | Date of the survey. |
+| `SURVEY_DATE` | timestamp with time zone | Date of the survey. |
 | `DATA_SOURCE` | varchar | Method used to capture the feature: Digitized off of quad sheets, Surveyed using RTK GPS, Surveyed using Total Station, Surveyed using mapping grade GPS, LIDAR, Heads-up digitizing, Design Coordinates, Other, … |
 | `RESPONSIBLE_ORGANIZATION` | varchar | Organization responsible for the record in the NLD: a USACE district, a FEMA region, a state, or another agency (e.g. Bureau of Reclamation, National Park Service, IBWC). |
 | `Shape__Length` | double | Length of the geometry in the service's spatial reference units. |
@@ -672,12 +672,12 @@ SELECT * FROM usace_levees_pipes('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_levees_system_routes(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: system routes.
 
 ```sql
-SELECT * FROM usace_levees_system_routes('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_system_routes(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -719,12 +719,12 @@ SELECT * FROM usace_levees_system_routes('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_levees_toe_drains(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: toe drains.
 
 ```sql
-SELECT * FROM usace_levees_toe_drains('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_toe_drains(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -739,7 +739,7 @@ SELECT * FROM usace_levees_toe_drains('-90.3,29.85,-89.9,30.1') LIMIT 10
 | `TOE_DRAIN_ID` | double | Unique id of the toe drain. NLD key: first two digits = responsible organization (e.g. 34 = Jacksonville, 50 = Portland), next two = feature class, last six = sequence number (state keys use a 4-digit prefix). |
 | `DRAIN_LENGTH_FEET` | double | Length of the toe drain, in feet. |
 | `CONSTRUCTION_YEAR` | bigint | Year the drain was constructed. |
-| `SURVEY_DATE` | bigint | Date of the survey. |
+| `SURVEY_DATE` | timestamp with time zone | Date of the survey. |
 | `DATA_SOURCE` | varchar | Method used to capture the feature: Digitized off of quad sheets, Surveyed using RTK GPS, Surveyed using Total Station, Surveyed using mapping grade GPS, LIDAR, Heads-up digitizing, Design Coordinates, Other, … |
 | `RESPONSIBLE_ORGANIZATION` | varchar | Organization responsible for the record in the NLD: a USACE district, a FEMA region, a state, or another agency (e.g. Bureau of Reclamation, National Park Service, IBWC). |
 | `Shape__Length` | double | Length of the geometry in the service's spatial reference units. |
@@ -750,12 +750,12 @@ SELECT * FROM usace_levees_toe_drains('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_levees_berms(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: berms.
 
 ```sql
-SELECT * FROM usace_levees_berms('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_berms(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -771,9 +771,9 @@ SELECT * FROM usace_levees_berms('-90.3,29.85,-89.9,30.1') LIMIT 10
 | `BERMMAT` | double | Stores the coded classification of material used to construct the berm. The service domain includes impervious fill categories distinguished by compaction condition and other allowable material classifications, enabling consistent filtering and interpretation. |
 | `COMMENTS` | varchar | Free-text description or other information about the berm. |
 | `STATUS_IND` | double | Status of the berm: 1 = Decommissioned, 2 = De-authorized, 3 = Abandoned, 4 = Removed, 5 = Current, 6 = Prior Survey. |
-| `LAST_EDITED_DATE` | bigint | Date the record was last edited (ArcGIS editor tracking). |
+| `LAST_EDITED_DATE` | timestamp with time zone | Date the record was last edited (ArcGIS editor tracking). |
 | `CREATED_USER` | varchar | User who created the record (ArcGIS editor tracking). |
-| `CREATED_DATE` | bigint | Date the record was created (ArcGIS editor tracking). |
+| `CREATED_DATE` | timestamp with time zone | Date the record was created (ArcGIS editor tracking). |
 | `LAST_EDITED_USER` | varchar | User who last edited the record (ArcGIS editor tracking). |
 | `BERM_TYPE` | varchar | Purpose of the berm: Seepage, Stability, Seepage and Stability. |
 | `Shape__Length` | double | Length of the geometry in the service's spatial reference units. |
@@ -784,12 +784,12 @@ SELECT * FROM usace_levees_berms('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_levees_leveed_areas(bbox, where => …, max_allowable_offset => …, page_size => …)`: Levees: leveed areas.
 
 ```sql
-SELECT * FROM usace_levees_leveed_areas('-90.3,29.85,-89.9,30.1') LIMIT 10
+SELECT * FROM usace_levees_leveed_areas(ARRAY[-90.3, 29.85, -89.9, 30.1]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double |  | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail (the default: this service drops the geometry when asked to simplify it); at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -833,12 +833,12 @@ SELECT * FROM usace_levees_leveed_areas('-90.3,29.85,-89.9,30.1') LIMIT 10
 `usace_locks(bbox, where => …, max_allowable_offset => …, page_size => …)`: Navigation locks.
 
 ```sql
-SELECT * FROM usace_locks('-92.0,29.0,-88.0,32.0') LIMIT 10
+SELECT * FROM usace_locks(ARRAY[-92.0, 29.0, -88.0, 32.0]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -899,12 +899,12 @@ SELECT * FROM usace_locks('-92.0,29.0,-88.0,32.0') LIMIT 10
 `usace_ports(bbox, where => …, max_allowable_offset => …, page_size => …)`: Principal ports.
 
 ```sql
-SELECT * FROM usace_ports('-95.6,29.6,-95.2,29.9') LIMIT 10
+SELECT * FROM usace_ports(ARRAY[-95.6, 29.6, -95.2, 29.9]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |

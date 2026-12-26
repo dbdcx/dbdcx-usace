@@ -12,7 +12,7 @@ A [dbdcx](https://github.com/dbdcx/dbdc-extension-sdk) extension. The dams, leve
 the United States, from the Army Corps of Engineers. [More](docs/usace.md).
 
 ```sql
-SELECT * FROM usace_dams('-95.6,29.6,-95.2,29.9') LIMIT 10
+SELECT * FROM usace_dams(ARRAY[-95.6, 29.6, -95.2, 29.9]) LIMIT 10
 ```
 
 ```sh

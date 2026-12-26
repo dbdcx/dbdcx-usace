@@ -2,11 +2,11 @@
 //! the first two features of a query, with shortened geometries.
 
 use std::cell::RefCell;
-use std::sync::LazyLock;
+use std::sync::{Arc, LazyLock};
 
 use dbdcx::arrow_array::cast::AsArray;
-use dbdcx::arrow_array::types::Int64Type;
-use dbdcx::arrow_array::{Array, RecordBatch};
+use dbdcx::arrow_array::types::{Float64Type, Int64Type};
+use dbdcx::arrow_array::{Array, ListArray, RecordBatch};
 use dbdcx::arrow_schema::DataType;
 use dbdcx_driver::{Argument, Call, Extension, Host, HttpRequest, HttpResponse, Kind, Output, Result};
 
@@ -50,8 +50,11 @@ fn file(name: &str) -> Vec<u8> {
     std::fs::read(format!("tests/answers/{name}")).unwrap()
 }
 
-fn text(text: &str) -> Argument {
-    Argument::Text(text.into())
+fn bbox(numbers: &[f64]) -> Argument {
+    let numbers = numbers.iter().copied().map(Some);
+    Argument::Constant(Arc::new(ListArray::from_iter_primitive::<Float64Type, _, _>([Some(
+        numbers,
+    )])))
 }
 
 fn run(function: &str, arguments: impl Into<Vec<Argument>>, host: &dyn Host) -> Result<Output> {
@@ -108,7 +111,7 @@ fn reads(function: &str, arguments: impl Into<Vec<Argument>>, url: &str, answer:
 fn reads_usace_dams() {
     reads(
         "usace_dams",
-        [text("-95.6,29.6,-95.2,29.9")],
+        [bbox(&[-95.6, 29.6, -95.2, 29.9])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NID_v1/FeatureServer/0/query",
         "usace_dams.json",
         &[
@@ -123,7 +126,7 @@ fn reads_usace_dams() {
 fn reads_usace_levees_boreholes() {
     reads(
         "usace_levees_boreholes",
-        [text("-90.2,29.9125,-90.0,30.0375")],
+        [bbox(&[-90.2, 29.9125, -90.0, 30.0375])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/0/query",
         "usace_levees_boreholes.json",
         &[
@@ -144,7 +147,7 @@ fn reads_usace_levees_boreholes() {
 fn reads_usace_levees_levee_stations() {
     reads(
         "usace_levees_levee_stations",
-        [text("-90.15,29.94375,-90.05,30.00625")],
+        [bbox(&[-90.15, 29.94375, -90.05, 30.00625])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/1/query",
         "usace_levees_levee_stations.json",
         &[
@@ -165,7 +168,7 @@ fn reads_usace_levees_levee_stations() {
 fn reads_usace_levees_piezometers() {
     reads(
         "usace_levees_piezometers",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/2/query",
         "usace_levees_piezometers.json",
         &[
@@ -189,7 +192,7 @@ fn reads_usace_levees_piezometers() {
 fn reads_usace_levees_pipe_gates() {
     reads(
         "usace_levees_pipe_gates",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/3/query",
         "usace_levees_pipe_gates.json",
         &[
@@ -210,7 +213,7 @@ fn reads_usace_levees_pipe_gates() {
 fn reads_usace_levees_pump_stations() {
     reads(
         "usace_levees_pump_stations",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/4/query",
         "usace_levees_pump_stations.json",
         &[
@@ -231,7 +234,7 @@ fn reads_usace_levees_pump_stations() {
 fn reads_usace_levees_relief_wells() {
     reads(
         "usace_levees_relief_wells",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/5/query",
         "usace_levees_relief_wells.json",
         &[
@@ -246,7 +249,7 @@ fn reads_usace_levees_relief_wells() {
 fn reads_usace_levees_crossings() {
     reads(
         "usace_levees_crossings",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/6/query",
         "usace_levees_crossings.json",
         &[
@@ -267,7 +270,7 @@ fn reads_usace_levees_crossings() {
 fn reads_usace_levees_alignment_lines() {
     reads(
         "usace_levees_alignment_lines",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/7/query",
         "usace_levees_alignment_lines.json",
         &[
@@ -282,7 +285,7 @@ fn reads_usace_levees_alignment_lines() {
 fn reads_usace_levees_closure_structures() {
     reads(
         "usace_levees_closure_structures",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/8/query",
         "usace_levees_closure_structures.json",
         &[
@@ -300,7 +303,7 @@ fn reads_usace_levees_closure_structures() {
 fn reads_usace_levees_cross_sections() {
     reads(
         "usace_levees_cross_sections",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/9/query",
         "usace_levees_cross_sections.json",
         &[
@@ -324,7 +327,7 @@ fn reads_usace_levees_cross_sections() {
 fn reads_usace_levees_embankments() {
     reads(
         "usace_levees_embankments",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/10/query",
         "usace_levees_embankments.json",
         &[
@@ -345,7 +348,7 @@ fn reads_usace_levees_embankments() {
 fn reads_usace_levees_floodwalls() {
     reads(
         "usace_levees_floodwalls",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/11/query",
         "usace_levees_floodwalls.json",
         &[
@@ -360,7 +363,7 @@ fn reads_usace_levees_floodwalls() {
 fn reads_usace_levees_frm_lines() {
     reads(
         "usace_levees_frm_lines",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/12/query",
         "usace_levees_frm_lines.json",
         &[
@@ -375,7 +378,7 @@ fn reads_usace_levees_frm_lines() {
 fn reads_usace_levees_pipes() {
     reads(
         "usace_levees_pipes",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/13/query",
         "usace_levees_pipes.json",
         &[
@@ -390,7 +393,7 @@ fn reads_usace_levees_pipes() {
 fn reads_usace_levees_system_routes() {
     reads(
         "usace_levees_system_routes",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/14/query",
         "usace_levees_system_routes.json",
         &[
@@ -411,7 +414,7 @@ fn reads_usace_levees_system_routes() {
 fn reads_usace_levees_toe_drains() {
     reads(
         "usace_levees_toe_drains",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/15/query",
         "usace_levees_toe_drains.json",
         &[
@@ -429,7 +432,7 @@ fn reads_usace_levees_toe_drains() {
 fn reads_usace_levees_berms() {
     reads(
         "usace_levees_berms",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/16/query",
         "usace_levees_berms.json",
         &[
@@ -444,7 +447,7 @@ fn reads_usace_levees_berms() {
 fn reads_usace_levees_leveed_areas() {
     reads(
         "usace_levees_leveed_areas",
-        [text("-90.3,29.85,-89.9,30.1")],
+        [bbox(&[-90.3, 29.85, -89.9, 30.1])],
         "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NLD2_PUBLIC_v1/FeatureServer/17/query",
         "usace_levees_leveed_areas.json",
         &[
@@ -462,7 +465,7 @@ fn reads_usace_levees_leveed_areas() {
 fn reads_usace_locks() {
     reads(
         "usace_locks",
-        [text("-92.0,29.0,-88.0,32.0")],
+        [bbox(&[-92.0, 29.0, -88.0, 32.0])],
         "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/ArcGIS/rest/services/Locks/FeatureServer/0/query",
         "usace_locks.json",
         &[
@@ -477,7 +480,7 @@ fn reads_usace_locks() {
 fn reads_usace_ports() {
     reads(
         "usace_ports",
-        [text("-95.6,29.6,-95.2,29.9")],
+        [bbox(&[-95.6, 29.6, -95.2, 29.9])],
         "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/ArcGIS/rest/services/Principal_Ports/FeatureServer/0/query",
         "usace_ports.json",
         &[
@@ -500,7 +503,14 @@ fn offset(url: &str) -> u64 {
 
 #[test]
 fn reads_pages_until_one_is_not_full() {
-    let arguments = |size| [text("0,0,1,1"), Argument::Null, Argument::Null, Argument::Integer(size)];
+    let arguments = |size| {
+        [
+            bbox(&[0.0, 0.0, 1.0, 1.0]),
+            Argument::Null,
+            Argument::Null,
+            Argument::Integer(size),
+        ]
+    };
     let source = Source::new(|request, _| match offset(&request.url) {
         // Behind the end, the server fails
         offset if offset > 250 => respond(400, "behind the end"),
@@ -531,11 +541,19 @@ fn reads_pages_until_one_is_not_full() {
 #[test]
 fn checks_arguments_without_requests() {
     let source = Source::new(|_, _| panic!("a request"));
-    let bbox = error("usace_dams", [text("1,2,3")], &source);
-    assert!(bbox.contains("bbox must be 'west,south,east,north'"), "{bbox}");
+    let message = error("usace_dams", [bbox(&[1.0, 2.0, 3.0])], &source);
+    assert!(
+        message.contains("bbox must be ARRAY[west, south, east, north]"),
+        "{message}"
+    );
     let size = error(
         "usace_dams",
-        [text("0,0,1,1"), Argument::Null, Argument::Null, Argument::Integer(0)],
+        [
+            bbox(&[0.0, 0.0, 1.0, 1.0]),
+            Argument::Null,
+            Argument::Null,
+            Argument::Integer(0),
+        ],
         &source,
     );
     assert!(size.contains("page_size must be at least 1"), "{size}");
@@ -544,7 +562,7 @@ fn checks_arguments_without_requests() {
 #[test]
 fn errors_with_the_status_200_fail() {
     let source = Source::new(|_, _| respond(200, r#"{"error": {"code": 400, "message": "Cannot perform query"}}"#));
-    let message = error("usace_dams", [text("0,0,1,1")], &source);
+    let message = error("usace_dams", [bbox(&[0.0, 0.0, 1.0, 1.0])], &source);
     assert!(message.contains("Cannot perform query"), "{message}");
 }
 
@@ -554,12 +572,12 @@ fn retries_when_the_server_fails() {
         0 | 1 => respond(503, "busy"),
         _ => respond(200, file("usace_dams.json")),
     });
-    run("usace_dams", [text("-95.6,29.6,-95.2,29.9")], &source).unwrap();
+    run("usace_dams", [bbox(&[-95.6, 29.6, -95.2, 29.9])], &source).unwrap();
     let source = Source::new(|_, _| respond(503, "busy"));
-    let message = error("usace_dams", [text("-95.6,29.6,-95.2,29.9")], &source);
+    let message = error("usace_dams", [bbox(&[-95.6, 29.6, -95.2, 29.9])], &source);
     assert!(message.contains("HTTP 503") && message.contains("busy"), "{message}");
     assert_eq!(source.requests.borrow().len(), 3);
     let source = Source::new(|_, _| respond(404, "gone"));
-    assert!(error("usace_dams", [text("-95.6,29.6,-95.2,29.9")], &source).contains("HTTP 404"));
+    assert!(error("usace_dams", [bbox(&[-95.6, 29.6, -95.2, 29.9])], &source).contains("HTTP 404"));
     assert_eq!(source.requests.borrow().len(), 1);
 }

@@ -3,8 +3,8 @@
 use std::sync::Arc;
 
 use dbdcx::Error;
-use dbdcx::arrow_array::{ArrayRef, Float64Array, Int64Array, RecordBatch, StringArray};
-use dbdcx::arrow_schema::{DataType, Field, Schema};
+use dbdcx::arrow_array::{ArrayRef, Float64Array, Int64Array, RecordBatch, StringArray, TimestampMicrosecondArray};
+use dbdcx::arrow_schema::{DataType, Field, Schema, TimeUnit};
 use serde_json::Value;
 
 use crate::geometry;
@@ -14,6 +14,8 @@ pub enum Type {
     Varchar,
     BigInt,
     Double,
+    /// From milliseconds since 1970
+    Timestamp,
     /// WKT, which SQL casts to a geography
     Geometry,
 }
@@ -27,6 +29,7 @@ pub fn schema(columns: &[Column]) -> Schema {
             Type::Varchar => DataType::Utf8,
             Type::BigInt => DataType::Int64,
             Type::Double => DataType::Float64,
+            Type::Timestamp => DataType::Timestamp(TimeUnit::Microsecond, Some("UTC".into())),
             Type::Geometry => DataType::Utf8,
         };
         Field::new(name.to_string(), data_type, true)
@@ -43,6 +46,10 @@ pub fn rows(records: &[Value], columns: &[Column]) -> Result<RecordBatch, Error>
             Type::Varchar => Arc::new(StringArray::from_iter(values.map(|value| value?.as_str()))),
             Type::BigInt => Arc::new(Int64Array::from_iter(values.map(|value| value?.as_i64()))),
             Type::Double => Arc::new(Float64Array::from_iter(values.map(|value| value?.as_f64()))),
+            Type::Timestamp => Arc::new(
+                TimestampMicrosecondArray::from_iter(values.map(|value| value?.as_i64()?.checked_mul(1000)))
+                    .with_timezone("UTC"),
+            ),
             Type::Geometry => Arc::new(StringArray::from_iter(
                 records.iter().map(|record| geometry::from_geojson(&record["geometry"])),
             )),
@@ -65,16 +72,17 @@ mod tests {
             ("varchar", Type::Varchar),
             ("bigint", Type::BigInt),
             ("double", Type::Double),
+            ("timestamp", Type::Timestamp),
             ("geometry", Type::Geometry),
         ];
         let records = [
             json!({
                 "properties": {
-                    "varchar": "a", "bigint": 9007199254740993_i64, "double": 1.5
+                    "timestamp": 0, "varchar": "a", "bigint": 9007199254740993_i64, "double": 1.5
                 },
                 "geometry": {"type": "Point", "coordinates": [1, 2]}
             }),
-            json!({"properties": {"varchar": [], "bigint": "n/a", "double": "n/a"}, "geometry": null}),
+            json!({"properties": {"timestamp": "n/a", "varchar": [], "bigint": "n/a", "double": "n/a"}, "geometry": null}),
             json!({"properties": null}),
         ];
         let rows = rows(&records, &columns).unwrap();

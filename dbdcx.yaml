@@ -14,7 +14,7 @@ functions:
     description: "Dams of the National Inventory of Dams."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -30,7 +30,7 @@ functions:
     description: "Levees: boreholes."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -46,7 +46,7 @@ functions:
     description: "Levees: levee stations."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -62,7 +62,7 @@ functions:
     description: "Levees: piezometers."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -78,7 +78,7 @@ functions:
     description: "Levees: pipe gates."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -94,7 +94,7 @@ functions:
     description: "Levees: pump stations."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -110,7 +110,7 @@ functions:
     description: "Levees: relief wells."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -126,7 +126,7 @@ functions:
     description: "Levees: crossings."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -142,7 +142,7 @@ functions:
     description: "Levees: alignment lines."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -158,7 +158,7 @@ functions:
     description: "Levees: closure structures."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -174,7 +174,7 @@ functions:
     description: "Levees: cross sections."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -190,7 +190,7 @@ functions:
     description: "Levees: embankments."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -206,7 +206,7 @@ functions:
     description: "Levees: floodwalls."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -222,7 +222,7 @@ functions:
     description: "Levees: flood risk management lines."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -238,7 +238,7 @@ functions:
     description: "Levees: pipes."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -254,7 +254,7 @@ functions:
     description: "Levees: system routes."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -270,7 +270,7 @@ functions:
     description: "Levees: toe drains."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -286,7 +286,7 @@ functions:
     description: "Levees: berms."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -302,7 +302,7 @@ functions:
     description: "Levees: leveed areas."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -318,7 +318,7 @@ functions:
     description: "Navigation locks."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -334,7 +334,7 @@ functions:
     description: "Principal ports."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -352,7 +352,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_dams('-95.6,29.6,-95.2,29.9')
+        FROM usace_dams(ARRAY[-95.6, 29.6, -95.2, 29.9])
         LIMIT 10
   - title: "Levees: boreholes"
     description: The first 10 rows in a bounding box.
@@ -360,7 +360,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_boreholes('-90.2,29.9125,-90.0,30.0375')
+        FROM usace_levees_boreholes(ARRAY[-90.2, 29.9125, -90.0, 30.0375])
         LIMIT 10
   - title: "Levees: levee stations"
     description: The first 10 rows in a bounding box.
@@ -368,7 +368,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_levee_stations('-90.15,29.94375,-90.05,30.00625')
+        FROM usace_levees_levee_stations(ARRAY[-90.15, 29.94375, -90.05, 30.00625])
         LIMIT 10
   - title: "Levees: piezometers"
     description: The first 10 rows in a bounding box.
@@ -376,7 +376,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_piezometers('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_piezometers(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Levees: pipe gates"
     description: The first 10 rows in a bounding box.
@@ -384,7 +384,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_pipe_gates('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_pipe_gates(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Levees: pump stations"
     description: The first 10 rows in a bounding box.
@@ -392,7 +392,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_pump_stations('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_pump_stations(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Levees: relief wells"
     description: The first 10 rows in a bounding box.
@@ -400,7 +400,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_relief_wells('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_relief_wells(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Levees: crossings"
     description: The first 10 rows in a bounding box.
@@ -408,7 +408,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_crossings('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_crossings(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Levees: alignment lines"
     description: The first 10 rows in a bounding box.
@@ -416,7 +416,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_alignment_lines('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_alignment_lines(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Levees: closure structures"
     description: The first 10 rows in a bounding box.
@@ -424,7 +424,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_closure_structures('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_closure_structures(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Levees: cross sections"
     description: The first 10 rows in a bounding box.
@@ -432,7 +432,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_cross_sections('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_cross_sections(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Levees: embankments"
     description: The first 10 rows in a bounding box.
@@ -440,7 +440,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_embankments('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_embankments(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Levees: floodwalls"
     description: The first 10 rows in a bounding box.
@@ -448,7 +448,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_floodwalls('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_floodwalls(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Levees: flood risk management lines"
     description: The first 10 rows in a bounding box.
@@ -456,7 +456,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_frm_lines('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_frm_lines(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Levees: pipes"
     description: The first 10 rows in a bounding box.
@@ -464,7 +464,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_pipes('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_pipes(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Levees: system routes"
     description: The first 10 rows in a bounding box.
@@ -472,7 +472,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_system_routes('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_system_routes(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Levees: toe drains"
     description: The first 10 rows in a bounding box.
@@ -480,7 +480,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_toe_drains('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_toe_drains(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Levees: berms"
     description: The first 10 rows in a bounding box.
@@ -488,7 +488,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_berms('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_berms(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Levees: leveed areas"
     description: The first 10 rows in a bounding box.
@@ -496,7 +496,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_levees_leveed_areas('-90.3,29.85,-89.9,30.1')
+        FROM usace_levees_leveed_areas(ARRAY[-90.3, 29.85, -89.9, 30.1])
         LIMIT 10
   - title: "Navigation locks"
     description: The first 10 rows in a bounding box.
@@ -504,5 +504,5 @@ examples:
     statements:
       - |
         SELECT *
-        FROM usace_locks('-92.0,29.0,-88.0,32.0')
+        FROM usace_locks(ARRAY[-92.0, 29.0, -88.0, 32.0])
         LIMIT 10
