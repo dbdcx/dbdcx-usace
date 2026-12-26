@@ -2,7 +2,7 @@ name: usace
 title: "USACE: U.S. Dams, Levees and Ports"
 description: >
   The dams, levee systems, locks and principal ports of the United States, from the Army Corps of Engineers.
-version: 0.0.3
+version: 0.0.4
 logo:
   light_theme: logo/light.svg
   dark_theme: logo/dark.svg
